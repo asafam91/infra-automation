@@ -53,7 +53,7 @@ Enter machine name (type 'done' to finish): Web 2
 ...
 2026-11-03 20:08:14 - WARNING - Rejected input: Invalid 'Web 2': must contain lower case letters, numbers and '-' only
 Enter machine name (type 'done' to finish): done
-2026-11-03 20:08:44 - INFO - Saved 1 machine(s) to configs/instances.json
+2026-11-03 20:08:44 - INFO - Saved 1 machine(s) to /home/asaf/infra-automation/configs/instances.json
 2026-11-03 20:08:44 - INFO - Provisioning web-1 (Ubuntu, 2vCPU, 4GB)...
 2026-11-03 20:08:44 - INFO - Nginx already installed, skipping installation
 2026-11-03 20:08:53 - INFO - web-1 provisioned successfully

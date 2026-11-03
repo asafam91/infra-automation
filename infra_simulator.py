@@ -56,7 +56,7 @@ def run_setup_script(machine_name): #runs the bash script for machine
     
     logger.info(f"Running setup script for {machine_name}")
     try:
-        subprocess.run(["bash", str(SETUP_SCRIPT)], check=True)
+        subprocess.run(["bash", str(SETUP_SCRIPT)], check=True, cwd=BASE_DIR)
     except subprocess.CalledProcessError as e:
         logger.error(f"Setup script failed for {machine_name} (exit code {e.returncode})")
         return False
