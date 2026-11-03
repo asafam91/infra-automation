@@ -22,7 +22,7 @@ class Machine:
         return value
 
     def _validate_cpu(self, value):
-        if not re.fullmatch("\d+vCPU", value):
+        if not re.fullmatch(r"\d+vCPU", value):
             raise ValueError(f"Invalid cpu '{value}': must match '*vCPU' (e.g., 4vCPU) ")
         return value
 

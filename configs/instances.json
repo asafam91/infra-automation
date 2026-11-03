@@ -1,0 +1,20 @@
+[
+    {
+        "name": "asaf-1",
+        "os": "CentOS",
+        "cpu": "2vCPU",
+        "ram": "4GB"
+    },
+    {
+        "name": "web-12",
+        "os": "Ubuntu",
+        "cpu": "8vCPU",
+        "ram": "32GB"
+    },
+    {
+        "name": "foot",
+        "os": "Ubuntu",
+        "cpu": "4vCPU",
+        "ram": "8GB"
+    }
+]
