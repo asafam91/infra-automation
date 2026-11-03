@@ -8,16 +8,21 @@ from src.logger import logger
 from src.machine import Machine
 from src.validation import validate_machines
 
-SETUP_SCRIPT = Path("scripts/setup_nginx.sh")
-CONFIG_FILE = Path("configs/instances.json")
+BASE_DIR = Path(__file__).resolve().parent
+SETUP_SCRIPT = BASE_DIR / "scripts" / "setup_nginx.sh"
+CONFIG_FILE = BASE_DIR / "configs" / "instances.json"
 
 def get_machines(): #loops creating machines
     machines = []
+    names = set()
     while True:
         name = input("Enter machine name (type 'done' to finish): ").strip()
         if name.lower() == "done":
             break
-            
+        if name in names:  # checks for duplicates
+            logger.warning(f"Rejected input: machine '{name}' already exists")
+            continue
+
         os_name = input("Enter OS (Ubuntu/CentOS): ").strip()
         cpu = input("Enter CPU (e.g., 2vCPU): ").strip()
         ram = input("Enter RAM (e.g., 4GB): ").strip()
@@ -25,6 +30,7 @@ def get_machines(): #loops creating machines
         try:
             machine = Machine(name, os_name, cpu, ram)
             machines.append(machine)
+            names.add(name)           
         except ValueError as e:
             logger.warning(f"Rejected input: {e}")
 

@@ -1,4 +1,5 @@
 #!/bin/bash
+#Installs and starts Nginx if not already installed. Logs to logs/provisioning.log
 
 LOG_FILE="logs/provisioning.log"
 mkdir -p "$(dirname "$LOG_FILE")"
@@ -16,10 +17,9 @@ then
      log INFO "Nginx already installed, skipping installation"
 
 else
-    log INFO "Nginx not installed, Starting installation"
-
-log INFO "Updating pakages"
-    if ! sudo apt-get update -qq #update pakages to get the latest versions
+    log INFO "Nginx not installed, starting installation"
+    log INFO "Updating packages"
+    if ! sudo apt-get update -qq #update packages to get the latest versions
     then
         log ERROR "apt-get update failed"
         exit 1
@@ -33,7 +33,7 @@ log INFO "Updating pakages"
 
     log INFO "Nginx installed successfully"
 fi
-log INFO "starting Nginx"
+log INFO "Starting Nginx"
 if ! sudo service nginx start #starts nginx service
 then
     log ERROR "Failed to start Nginx"

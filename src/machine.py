@@ -18,17 +18,17 @@ class Machine:
     
     def _validate_name(self, value):
         if not re.fullmatch(r"[a-z0-9-]+", value):
-            raise ValueError(f"Invalid '{value}': must contain lower case letters, numbers and '-' only")
+            raise ValueError(f"Invalid name '{value}': must contain lower case letters, numbers and '-' only")
         return value
 
     def _validate_cpu(self, value):
         if not re.fullmatch(r"\d+vCPU", value):
-            raise ValueError(f"Invalid cpu '{value}': must match '*vCPU' (e.g., 4vCPU) ")
+            raise ValueError(f"Invalid CPU '{value}': must be a number followed by vCPU (e.g., 4vCPU)")
         return value
 
     def _validate_ram(self, value):
-        if not re.fullmatch(r"^\d+GB", value):
-            raise ValueError(f"Invalid RAM '{value}': must match '*GB' (e.g., 4GB) ")
+        if not re.fullmatch(r"\d+GB", value):
+            raise ValueError(f"Invalid RAM '{value}': must be a number followed by GB (e.g., 4GB)")
         return value
 
     def to_dict(self):
