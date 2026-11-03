@@ -1,14 +1,17 @@
 import json
+import subprocess
 from pathlib import Path
+
 from jsonschema import ValidationError
 
 from src.logger import logger
 from src.machine import Machine
 from src.validation import validate_machines
 
+SETUP_SCRIPT = Path("scripts/setup_nginx.sh")
 CONFIG_FILE = Path("configs/instances.json")
 
-def get_machines():
+def get_machines(): #loops creating machines
     machines = []
     while True:
         name = input("Enter machine name (type 'done' to finish): ").strip()
@@ -26,9 +29,8 @@ def get_machines():
             logger.warning(f"Rejected input: {e}")
 
     return machines
-    #loops creating machines
-
-def save_machines(machines):
+    
+def save_machines(machines): #saves machines list to instances.json
     CONFIG_FILE.parent.mkdir(exist_ok=True)
     data = [m.to_dict() for m in machines]
     try:
@@ -40,14 +42,32 @@ def save_machines(machines):
         json.dump(data, f, indent=4)
     logger.info(f"Saved {len(machines)} machine(s) to {CONFIG_FILE}")
     return True
-    #saves machines list to instances.json
 
+def run_setup_script(machine_name): #runs the bash script for machine
+    if not SETUP_SCRIPT.exists():
+        logger.error(f"Setup script not found: {SETUP_SCRIPT}")
+        return False
+    
+    logger.info(f"Running setup script for {machine_name}")
+    try:
+        subprocess.run(["bash", str(SETUP_SCRIPT)], check=True)
+    except subprocess.CalledProcessError as e:
+        logger.error(f"Setup script failed for {machine_name} (exit code {e.returncode})")
+        return False
+    
+    logger.info(f"Nginx Setup successful for {machine_name}")
+    return True
 
-def provision_machines(machines):
+def provision_machines(machines): #logs existing machines and runs nginx setup for every machine
+    failed = 0
     for m in machines:
         logger.info(f"Provisioning {m.name} ({m.os_name}, {m.cpu}, {m.ram})...")
-        logger.info(f"{m.name} provisioned successfully")
-        #logs existing machines and for bash
+        if run_setup_script(m.name):
+            logger.info(f"{m.name} provisioned successfully")
+        else:
+            logger.error(f"{m.name} provisioning failed")
+            failed += 1
+    logger.info(f"Provisioned {len(machines) - failed}/{len(machines)} machine(s)")
 
 def main():
     logger.info("Provisioning started")
